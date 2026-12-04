@@ -1,0 +1,78 @@
+Deployment (Stateless Application)
+Used for applications where each replica can run independently without maintaining its own persistent identity or storage.
+
+Examples:
+- Java Spring Boot application
+- Nginx
+- Frontend applications
+- REST APIs
+Example:
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: myapp
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: myapp
+  template:
+    metadata:
+      labels:
+        app: myapp
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:latest
+          ports:
+            - containerPort: 80
+Here, Kubernetes creates 3 identical Pods.
+2. StatefulSet (Stateful Application)
+Used for applications that need:
+- Persistent storage
+- Stable network identity
+- Ordered deployment and scaling
+- Stable Pod names
+Examples:
+- MySQL
+- MongoDB
+- PostgreSQL
+- Kafka
+Example Pod names:
+mysql-0
+mysql-1
+mysql-2
+Each Pod can have its own Persistent Volume.
+Main differences
+Feature	Deployment	StatefulSet
+Application	Stateless	Stateful
+Pod names	Random suffix	Stable names
+Storage	Usually shared/ephemeral	Persistent per Pod
+Scaling	Independent replicas	Ordered behavior
+Example	Nginx, Java API	MySQL, MongoDB
+Real-time DevOps example
+Suppose you deploy an e-commerce application:
+              User
+                |
+          Load Balancer
+                |
+          Kubernetes Service
+                |
+       ---------------------
+       |         |         |
+     Pod-1     Pod-2     Pod-3
+       |
+   Java Application
+       |
+   MySQL StatefulSet
+       |
+   Persistent Volume
+- Java application → Deployment.
+- MySQL database → StatefulSet.
+- Persistent Volume → Stores database data.
+Interview answer:
+
+"Deployment is a Kubernetes resource used to manage stateless applications. StatefulSet is used to manage stateful applications that require stable network identities and persistent storage."
+
+Remember: Deployment and StatefulSet are both Kubernetes workload resources, but they serve different application requirements.
+Do you like this personality?
